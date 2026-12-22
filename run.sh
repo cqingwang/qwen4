@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Qwen4-35B-A3B (RadixArk's NVFP4 + the DFlash2 drafter, vLLM main) on TWO DGX Sparks: TP=2 over the ConnectX link (RDMA).
+# Qwen4-35B-A3B (NVIDIA FP4-Local + original BF16 n-gram table + the DFlash2 drafter, vLLM main) on TWO DGX Sparks: TP=2 over the ConnectX link (RDMA).
 # First run: no cluster.env → ./setup.sh (finds the second box, the interconnect, opens the firewall). Then:
 # pull the image on both boxes, download the model + drafter (once) and sync them to the worker, start the worker
 # (--headless) and the head, wait healthy. Everything model-side is recipe.yaml; the boxes are cluster.env.
@@ -33,7 +33,7 @@ ssh_w "mkdir -p '$MODELS_ABS' '$CACHE_ABS'"
 echo "· image $IMAGE — head"; docker pull -q "$IMAGE" >/dev/null || docker image inspect "$IMAGE" >/dev/null 2>&1 || { echo "✗ cannot pull $IMAGE"; exit 1; }
 echo "· image $IMAGE — worker"; ssh_w "docker pull -q '$IMAGE' >/dev/null || docker image inspect '$IMAGE' >/dev/null 2>&1" || { echo "✗ worker cannot pull $IMAGE"; exit 1; }
 
-# 2. weights: the model (~47G) and the drafter (~0.8G), resumable — download on the head, then sync to the worker at the
+# 2. weights: the model (~33G) and the drafter (~0.8G), resumable — download on the head, then sync to the worker at the
 # SAME path. "complete" = the marker file is there AND no partial blob is left behind by an interrupted download
 # (huggingface_hub keeps them under .cache/huggingface/download/*.incomplete and resumes them).
 fetch() {  # fetch <hf-repo> <dir> <marker>

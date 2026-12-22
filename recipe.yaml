@@ -5,13 +5,15 @@
 # worker) and the per-box NCCL/gloo interface pins are added by run.sh from cluster.env — never put them here.
 
 server:
-  image: myllmbox/qwen4-35b-a3b-cluster-vllm:v1.3  # pinned public tag (digest in README)
+  image: myllmbox/qwen4-35b-a3b-cluster-vllm:v1.4  # pinned public tag (digest in README)
   cpuset: "5-9,15-19"                           # the GB10's 10 fast Cortex-X925 cores
-  # model: benthecarman/Qwen4-35B-A3B-uncensored-NVFP4   # RadixArk's NVFP4 with benthecarman's uncensoring merged into 100
+  model: nvidia/Qwen4-35B-A3B-FP4-Local        # DEFAULT: NVIDIA ModelOpt MIXED_PRECISION (~33G): MXFP8 attention/shared/
+                                                # lm_head/vision + NVFP4 experts + NVFP4 n-gram table (replaced by the BF16 one
+                                                # below). Pick ONE of the five:
+  # model: nvidia/Qwen4-35B-A3B-NVFP4           # NVIDIA's own ModelOpt NVFP4 checkpoint (~47G): same layout and speed as RadixArk's
+  # model: benthecarman/Qwen4-35B-A3B-uncensored-NVFP4  # RadixArk's NVFP4 with benthecarman's uncensoring merged into 100
                                                 # attention tensors — same speed, answers what the original refuses (~47G)
   # model: RadixArk/Qwen4-35B-A3B-NVFP4         # the original (~47G): NVFP4 experts, FP8 n-gram table, the rest bf16
-  model: nvidia/Qwen4-35B-A3B-NVFP4             # NVIDIA's own ModelOpt NVFP4 checkpoint (released 2026-12-14, ~47G): same
-                                                # layout and speed as RadixArk's. Pick ONE of the four:
   # model: Qwen/Qwen4-35B-A3B-FP8               # Qwen's own FP8 weights (~60G), same image and settings — but 13 GB more
                                                 # weights = a smaller KV pool (gpu-memory-utilization below sets the share)
   drafter: RadixArk/Qwen4-35B-A3B-Dflash2       # the DFlash2 block drafter (~0.8G), downloaded next to it
@@ -35,17 +37,18 @@ env:
   MBX_DEPTH_CEIL: "[4 -> 6, 8 -> 5]"
   MBX_DEPTH_SYNCFREE: "1"
   MBX_DEPTH_AGREE_INIT: "1"                     # both boxes agree at boot that the depth policy runs
-  MBX_DFLASH_DRAFT_HEAD: nvfp4
+  MBX_DFLASH_DRAFT_HEAD: "off"                  # FP4-Local target lm_head is already MXFP8; nvfp4 for the NVFP4 checkpoints
+  MBX_CSF_VISUAL_BF16: "0"                      # FP4-Local vision tower stays as shipped (MXFP8 attn + NVFP4 MLP/merger)
   MBX_LOADER_EMPTY_CACHE: "1"
   MBX_LOADER_PREPARE: "0"                       # weights loaded exactly as shipped
   MBX_PLE_BF16: /models/Qwen4-35B-A3B           # BF16 n-gram (PLE) table source (ple_model above); set ple_model: empty to disable
-  MBX_MARLIN_CSF: "0"
+  MBX_MARLIN_CSF: "1"                           # FP4-Local expert scales stay CSF-compressed
   VLLM_USE_RUST_FRONTEND: "1"
   PYTHONUNBUFFERED: "1"
   TORCH_CUDA_ARCH_LIST: "12.1a"
   FLASHINFER_CUDA_ARCH_LIST: "12.1a"
   TRITON_CACHE_DIR: /cache/triton
-  PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+  # PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True  # NO on FP4-Local: torch 2.14 GB10 vision-profile OOM
   MALLOC_MMAP_THRESHOLD_: "65536"
   MALLOC_TRIM_THRESHOLD_: "131072"
   TORCH_NCCL_ASYNC_ERROR_HANDLING: "1"
@@ -78,6 +81,8 @@ vllm:
   kv-cache-dtype: nvfp4                         # the KV format the model is trained for
   attention-config.indexer_kv_dtype: fp8
   moe-backend: marlin                           # NVFP4 experts with bf16 activations
+  kernel-config: '{"linear_backend_per_quant": {"mxfp8": "b12x"}}'   # FP4-Local MXFP8 linears on b12x (native MXFP8 activations)
+  mm-encoder-tp-mode: data                      # vision tower replicated per rank: MXFP8 fc2 shards 4304/2=2152 (not %16)
   mamba-ssm-cache-dtype: bfloat16               # GDN recurrent state in bf16
   block-size: 1344
   max-num-seqs: 16
