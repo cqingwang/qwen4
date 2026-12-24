@@ -21,6 +21,41 @@ def checked(argv: list[str]) -> str:
     return result.stdout.strip()
 
 
+RUNTIME_PATCH_FILES = ("sitecustomize.py", "disk_offload_patch.py")
+RUNTIME_ASSETS_ROOT = "/opt/runtime_assets/qwen4"
+
+
+def stage_runtime_patch(unit: dict) -> Path:
+    """Copy the tracked patch from the source mirror into the target's runtime assets.
+
+    The container bind source must stay under ``/opt/runtime_assets/qwen4/``
+    (config.yaml common.runtime_assets_root convention), so the source tree is
+    only the staging input, never the mount source itself.
+    """
+    target = Path(unit["mounts"]["runtime_patch"])
+    source = Path(unit["mounts"].get("runtime_patch_source") or "")
+    if not str(target).startswith(RUNTIME_ASSETS_ROOT.rstrip("/") + "/"):
+        raise RuntimeError(
+            f"runtime patch mount must live under {RUNTIME_ASSETS_ROOT}/: {target}"
+        )
+    if not str(source):
+        raise RuntimeError("qwen4 runtime patch source directory is missing")
+    target.mkdir(parents=True, exist_ok=True, mode=0o755)
+    for filename in RUNTIME_PATCH_FILES:
+        src = source / filename
+        if not src.is_file():
+            raise RuntimeError(f"qwen4 runtime patch source missing {filename} in {source}")
+        payload = src.read_bytes()
+        dst = target / filename
+        if dst.is_file() and dst.read_bytes() == payload:
+            continue
+        tmp = target / (filename + ".tmp")
+        tmp.write_bytes(payload)
+        tmp.chmod(0o644)
+        os.replace(tmp, dst)
+    return target
+
+
 def validate(unit: dict, *, access: str) -> None:
     name = unit["name"]
     if name != f"qwen4-r{unit['rank']}":
@@ -63,11 +98,9 @@ def validate(unit: dict, *, access: str) -> None:
                              if "ngram_embedding." in k and ".shard_" in k})
         if len(ple_shards) != 11 or any(not (ngram / f).is_file() for f in ple_shards):
             raise RuntimeError(f"{name}: ngram table shards incomplete ({len(ple_shards)} declared)")
-    patch_dir = unit["mounts"].get("runtime_patch")
-    if not patch_dir:
-        raise RuntimeError(f"{name}: qwen4 runtime patch mount is missing")
-    for filename in ("sitecustomize.py", "disk_offload_patch.py"):
-        if not (Path(patch_dir) / filename).is_file():
+    patch_dir = stage_runtime_patch(unit)
+    for filename in RUNTIME_PATCH_FILES:
+        if not (patch_dir / filename).is_file():
             raise RuntimeError(f"{name}: qwen4 runtime patch missing {filename} in {patch_dir}")
     meminfo = Path("/proc/meminfo").read_text()
     available = next(int(line.split()[1]) for line in meminfo.splitlines() if line.startswith("MemAvailable:")) // 1048576

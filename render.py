@@ -179,6 +179,7 @@ def render_all(config_path: Path) -> list[dict]:
     assets = str(common["runtime_assets_root"]).rstrip("/") + "/qwen4"
     if model_root != "/opt/models" or assets != "/opt/runtime_assets/qwen4":
         raise RecipeError("unexpected common model or runtime asset path")
+    runtime_patch_dir = assets + "/patch"
     model_id = q4["models"][0]["id"]
     if model_id != platform["models"]["target"]:
         raise RecipeError(f"qwen4 must serve {platform['models']['target']}")
@@ -303,7 +304,10 @@ def render_all(config_path: Path) -> list[dict]:
                 "model": model_root + "/" + model_id, "model_container": "/models/" + model_id.split("/")[-1],
                 "draft": draft_dir, "draft_container": draft_container,
                 "cache": assets + "/cache", "cache_container": "/cache",
-                "runtime_patch": str(PATCH_DIR), "runtime_patch_container": "/opt/qwen4_runtime",
+                # Host bind source must live under common.runtime_assets_root/<target>/,
+                # never the source tree: remote.py stages PATCH_DIR into this dir.
+                "runtime_patch": runtime_patch_dir, "runtime_patch_container": "/opt/qwen4_runtime",
+                "runtime_patch_source": str(PATCH_DIR),
                 **({"ngram": ple_dir, "ngram_container": ple_container} if ple_model else {}),
             },
             "sizing": sizing,
