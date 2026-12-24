@@ -1,0 +1,48 @@
+{
+  "method": "aligned 64K cold prefill; per-host clock offset corrected; 50ms sampling; port_xmit_data converted with 4 bytes per counter unit",
+  "prompt_tokens": 64007,
+  "ttft_s": 9.087283,
+  "prefill_tok_s": 7043.579,
+  "model_shape": {
+    "hidden_size": 2048,
+    "moe_intermediate_size": 512,
+    "num_hidden_layers": 40,
+    "num_experts": 256,
+    "tensor_parallel_size": 4,
+    "per_rank_moe_tensor_shard": 128
+  },
+  "hosts": {
+    "spark-a": {
+      "gpu_util_avg_pct": 90.4,
+      "gpu_util_max_pct": 96.0,
+      "power_w_avg": 28.5,
+      "hca_tx_gb": 32.487,
+      "hca_tx_peak_gbs": 5.42,
+      "hca_tx_median_gbs": 3.49
+    },
+    "spark-b": {
+      "gpu_util_avg_pct": 89.6,
+      "gpu_util_max_pct": 96.0,
+      "power_w_avg": 28.0,
+      "hca_tx_gb": 32.488,
+      "hca_tx_peak_gbs": 5.45,
+      "hca_tx_median_gbs": 3.47
+    },
+    "spark-c": {
+      "gpu_util_avg_pct": 89.8,
+      "gpu_util_max_pct": 96.0,
+      "power_w_avg": 29.8,
+      "hca_tx_gb": 32.488,
+      "hca_tx_peak_gbs": 4.61,
+      "hca_tx_median_gbs": 3.53
+    },
+    "spark-d": {
+      "gpu_util_avg_pct": 89.4,
+      "gpu_util_max_pct": 96.0,
+      "power_w_avg": 30.2,
+      "hca_tx_gb": 32.487,
+      "hca_tx_peak_gbs": 4.96,
+      "hca_tx_median_gbs": 3.6
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "decode": {
+    "c1": {
+      "max_running_requests": 1.0,
+      "median_aggregate_decode_tok_s": 101.808,
+      "meets_1_5x_tp2_prose": false,
+      "ratio_vs_tp2_prose": 0.841,
+      "scaling_vs_c1": null
+    },
+    "c2": {
+      "max_running_requests": 2.0,
+      "median_aggregate_decode_tok_s": 182.35,
+      "meets_1_5x_tp2_prose": false,
+      "ratio_vs_tp2_prose": 0.96,
+      "scaling_vs_c1": 1.791
+    },
+    "c4": {
+      "max_running_requests": 4.0,
+      "median_aggregate_decode_tok_s": 313.726,
+      "meets_1_5x_tp2_prose": false,
+      "ratio_vs_tp2_prose": 1.022,
+      "scaling_vs_c1": 3.082
+    }
+  },
+  "memory_gib": {
+    "acceptance_min": {
+      "spark-a": 10.296,
+      "spark-b": 9.841,
+      "spark-c": 12.387,
+      "spark-d": 10.56
+    },
+    "c4_start_min": {
+      "spark-a": 7.781,
+      "spark-b": 9.6,
+      "spark-c": 10.08,
+      "spark-d": 8.981
+    },
+    "c4_steady": {
+      "spark-a": 11.63,
+      "spark-b": 13.31,
+      "spark-c": 13.92,
+      "spark-d": 11.85
+    }
+  },
+  "prefill": {
+    "128k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7152.667,
+      "prompt_tokens": 128003,
+      "ratio_vs_tp2": 1.125,
+      "tp2_reference_tok_s": 6358.0
+    },
+    "16k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7443.981,
+      "prompt_tokens": 15995,
+      "ratio_vs_tp2": 1.139,
+      "tp2_reference_tok_s": 6535.0
+    },
+    "256k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6319.283,
+      "prompt_tokens": 259988,
+      "ratio_vs_tp2": 1.057,
+      "tp2_reference_tok_s": 5981.0
+    },
+    "4k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6515.282,
+      "prompt_tokens": 4022,
+      "ratio_vs_tp2": 0.952,
+      "tp2_reference_tok_s": 6841.0
+    }
+  },
+  "qwen4": {
+    "c1_reference": {
+      "kv_bytes": 974782464,
+      "kv_max_concurrency": 1.0089285714285714,
+      "kv_size_tokens": 264484,
+      "num_gpu_blocks": 226
+    },
+    "kv_bytes": 3884277760,
+    "kv_max_concurrency": 4.03125,
+    "kv_size_tokens": 1056768,
+    "max_request": 4,
+    "max_token": 262144,
+    "ngram": "direct",
+    "num_gpu_blocks": 903
+  },
+  "roce_allreduce_experiment": "VLLM_ENABLE_ROCE_ALLREDUCE=1 disabled by b12x (0 of 2 rails link to diagonal rank); fallback PYNCCL; reverted to 0"
+}

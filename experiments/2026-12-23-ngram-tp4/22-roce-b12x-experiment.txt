@@ -1,0 +1,11 @@
+2026-12-23 single-variable experiment: platform.vllm_enable_roce_allreduce=1
+Result: RoCEnante initialization failed on all four ranks; adapter disabled and fell back to PYNCCL.
+Observed warning:
+  RoCEnante initialization failed: RoCE all-reduce connect failed:
+  rank 0: 0 of 2 RoCE rails have a link to rank 2;
+  rank 1: 0 of 2 RoCE rails have a link to rank 3;
+  rank 2: 0 of 2 RoCE rails have a link to rank 0;
+  rank 3: 0 of 2 RoCE rails have a link to rank 1.
+Root cause: four-node SparkRing is a ring topology; diagonal rank pairs have no direct RoCE link,
+whereas upstream b12x one-shot assume direct rails (TP2/direct-connected topology).
+Action: reverted platform.vllm_enable_roce_allreduce to 0 and restarted qwen4 only.

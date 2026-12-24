@@ -2,3 +2,8 @@
 cluster.env
 cache/
 models/
+
+# site-adaptation runtime data (managed by deploy.sh)
+.env.qwen4
+__pycache__/
+*.pyc

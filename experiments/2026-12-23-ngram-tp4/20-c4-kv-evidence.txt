@@ -1,0 +1,22 @@
+=== qwen4 c4 KV logs ===
+--- spark-d qwen4-r0 ---
+(Worker_TP0 pid=142) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP0 pid=142) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP0 pid=142) INFO 12-23 12:59:59 [model_runner.py:475] Model loading took 7.14 GiB memory and 20.974061 seconds
+(Worker_TP0 pid=142) INFO 12-23 13:00:35 [gpu_worker.py:775] Initial free memory 29.85 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=89) INFO 12-23 13:00:36 [kv_cache_utils.py:1218] GPU KV cache size: 1,056,768 tokens, Maximum concurrency for 262,144 tokens per request: 4.03x
+--- spark-a qwen4-r1 ---
+(Worker_TP1 pid=95) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP1 pid=95) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP1 pid=95) INFO 12-23 12:59:59 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.028718 seconds
+(Worker_TP1 pid=95) INFO 12-23 13:00:36 [gpu_worker.py:775] Initial free memory 28.12 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+--- spark-b qwen4-r2 ---
+(Worker_TP2 pid=97) INFO 12-23 12:59:53 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP2 pid=97) INFO 12-23 12:59:53 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP2 pid=97) INFO 12-23 12:59:59 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.015972 seconds
+(Worker_TP2 pid=97) INFO 12-23 13:00:36 [gpu_worker.py:775] Initial free memory 28.28 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+--- spark-c qwen4-r3 ---
+(Worker_TP3 pid=93) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP3 pid=93) INFO 12-23 12:59:55 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP3 pid=93) INFO 12-23 12:59:59 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.021663 seconds
+(Worker_TP3 pid=93) INFO 12-23 13:00:36 [gpu_worker.py:775] Initial free memory 29.32 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.

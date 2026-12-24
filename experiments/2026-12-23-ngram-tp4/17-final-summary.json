@@ -1,0 +1,79 @@
+{
+  "christop": {
+    "gpu_util": 0.7228,
+    "kv_bytes": 4646568960,
+    "kv_tokens": 4186994,
+    "max_concurrency": 3.99,
+    "max_num_seqs": 4
+  },
+  "co_resident_start_min_memavailable_gib": {
+    "spark-a": 8.42,
+    "spark-b": 8.227,
+    "spark-c": 12.838,
+    "spark-d": 11.431
+  },
+  "direct": {
+    "prefill_256k": {
+      "completion_tokens": 23,
+      "decode_tok_s": 110.02,
+      "finish_reason": "stop",
+      "prefill_tok_s": 3218.953,
+      "prompt_tokens": 260001,
+      "ttft_s": 80.771915
+    },
+    "prefill_4k": {
+      "completion_tokens": 32,
+      "decode_tok_s": 112.438,
+      "finish_reason": "stop",
+      "prefill_tok_s": 7679.439,
+      "prompt_tokens": 3918,
+      "ttft_s": 0.510194
+    },
+    "short_c1_decode": {
+      "completion_tokens": 256,
+      "decode_tok_s": 100.114,
+      "finish_reason": "length",
+      "prefill_tok_s": 552.869,
+      "prompt_tokens": 57,
+      "ttft_s": 0.103099
+    }
+  },
+  "direct_bench_min_memavailable_gib": {
+    "spark-a": 12.552,
+    "spark-b": 14.24,
+    "spark-c": 11.727,
+    "spark-d": 12.817
+  },
+  "kv": {
+    "block_size": 1344,
+    "bytes": 974782464,
+    "max_concurrency": 1.0089285714285714,
+    "tokens": 264484
+  },
+  "ram": {
+    "prefill_256k": {
+      "completion_tokens": 23,
+      "decode_tok_s": 86.892,
+      "finish_reason": "stop",
+      "prefill_tok_s": 3265.623,
+      "prompt_tokens": 260001,
+      "ttft_s": 79.61758
+    },
+    "prefill_4k": {
+      "completion_tokens": 32,
+      "decode_tok_s": 90.846,
+      "finish_reason": "length",
+      "prefill_tok_s": 7813.293,
+      "prompt_tokens": 3918,
+      "ttft_s": 0.501453
+    },
+    "short_c1_decode": {
+      "completion_tokens": 256,
+      "decode_tok_s": 92.684,
+      "finish_reason": "length",
+      "prefill_tok_s": 645.343,
+      "prompt_tokens": 57,
+      "ttft_s": 0.088325
+    }
+  }
+}

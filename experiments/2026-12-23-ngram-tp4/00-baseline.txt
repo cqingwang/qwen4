@@ -1,0 +1,49 @@
+timestamp=2026-12-23T10:21:56Z
+===== 192.168.2.180 =====
+spark-a
+MemTotal:       131371520 kB
+MemAvailable:   124423040 kB
+Buffers:          584192 kB
+Cached:          8035008 kB
+SwapCached:        33280 kB
+Shmem:            501312 kB
+SReclaimable:     423744 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+active
+===== 192.168.2.161 =====
+spark-b
+MemTotal:       131371520 kB
+MemAvailable:   125155136 kB
+Buffers:          336064 kB
+Cached:          6361664 kB
+SwapCached:        47872 kB
+Shmem:             87808 kB
+SReclaimable:     340288 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+active
+===== 192.168.2.102 =====
+spark-c
+MemTotal:       131371456 kB
+MemAvailable:   125118016 kB
+Buffers:          330624 kB
+Cached:          6441600 kB
+SwapCached:        35712 kB
+Shmem:             10176 kB
+SReclaimable:     333248 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+active
+===== 192.168.2.238 =====
+spark-d
+MemTotal:       131371456 kB
+MemAvailable:   124400320 kB
+Buffers:          660160 kB
+Cached:          8624704 kB
+SwapCached:        34432 kB
+Shmem:             11136 kB
+SReclaimable:     368128 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+active

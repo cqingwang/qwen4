@@ -1,0 +1,19 @@
+已更新 /Users/chan/Documents/project/doc/spark/qwen4_target/.env.qwen4 的 qwen4 受管配置块
+仅调用目标引擎 qwen4 的 stop 并删除旧容器，随后创建全新容器...
+Stopping qwen4 ...
+qwen4 stopped: exact qwen4-r0..3 containers on the four hosts only
+在引擎 head spark-d（192.168.2.238）远程执行启动器
+qwen4-r0: image, inputs and own memory gate OK (118 GiB available)
+qwen4-r1: image, inputs and own memory gate OK (118 GiB available)
+qwen4-r2: image, inputs and own memory gate OK (119 GiB available)
+qwen4-r3: image, inputs and own memory gate OK (119 GiB available)
+qwen4-r3: image, inputs and own memory gate OK (119 GiB available)
+qwen4-r3: container created
+qwen4-r2: image, inputs and own memory gate OK (119 GiB available)
+qwen4-r2: container created
+qwen4-r1: image, inputs and own memory gate OK (118 GiB available)
+qwen4-r1: container created
+qwen4-r0: image, inputs and own memory gate OK (118 GiB available)
+qwen4-r0: container created
+qwen4 API: identity, auth and generation OK
+qwen4 ready: head spark-d; image sha256:1e93070674f88ae7a34446e2f117fd3d7cf1fc899e61dfb819045f1af36c185e; ranks 0..3 running; ngram=ram; kv_bytes=2147483648 (bootstrap); API 192.168.2.238:8889 authenticated

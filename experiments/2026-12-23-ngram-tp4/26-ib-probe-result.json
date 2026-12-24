@@ -1,0 +1,15 @@
+{
+  "cached_prompt_tokens": 0,
+  "completion_tokens": 16,
+  "decode_tok_s": 59.262,
+  "e2e_tok_s": 6.545,
+  "finish_reason": "length",
+  "prefill_tok_s": 7307.208,
+  "prompt_tokens": 16013,
+  "raw_prompt_tokens": 15990,
+  "reasoning_tokens": 0,
+  "stream_chunks": 16,
+  "text_sample": "A stone pier sits quiet in the early dawn as fishing boats float alongside and seab",
+  "total_s": 2.444671,
+  "ttft_s": 2.191398
+}

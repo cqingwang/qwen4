@@ -1,0 +1,82 @@
+{
+  "1k": [
+    {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 16,
+      "decode_tok_s": 93.115,
+      "e2e_tok_s": 49.26,
+      "finish_reason": "length",
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6393.314,
+      "prompt_tokens": 1046,
+      "ratio_vs_tp2": 1.031,
+      "raw_prompt_tokens": 1023,
+      "reasoning_tokens": 0,
+      "stream_chunks": 12,
+      "text_sample": "A quiet harbor awakens at dawn as boats sway gently beside the pier and seab",
+      "total_s": 0.32481,
+      "tp2_reference_tok_s": 6204.0,
+      "trial": 1,
+      "ttft_s": 0.163608
+    },
+    {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 16,
+      "decode_tok_s": 123.472,
+      "e2e_tok_s": 58.371,
+      "finish_reason": "length",
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6859.579,
+      "prompt_tokens": 1046,
+      "ratio_vs_tp2": 1.106,
+      "raw_prompt_tokens": 1023,
+      "reasoning_tokens": 0,
+      "stream_chunks": 10,
+      "text_sample": "A quiet pre-dawn harbor stirs to life as the bell tolls,",
+      "total_s": 0.27411,
+      "tp2_reference_tok_s": 6204.0,
+      "trial": 2,
+      "ttft_s": 0.152487
+    }
+  ],
+  "2k": [
+    {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 16,
+      "decode_tok_s": 104.502,
+      "e2e_tok_s": 36.863,
+      "finish_reason": "length",
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7124.561,
+      "prompt_tokens": 2069,
+      "ratio_vs_tp2": 1.082,
+      "raw_prompt_tokens": 2046,
+      "reasoning_tokens": 0,
+      "stream_chunks": 11,
+      "text_sample": "A pre-dawn harbor stirs to life as the bell tolls, fishing",
+      "total_s": 0.434045,
+      "tp2_reference_tok_s": 6583.0,
+      "trial": 1,
+      "ttft_s": 0.290404
+    },
+    {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 16,
+      "decode_tok_s": 74.596,
+      "e2e_tok_s": 33.754,
+      "finish_reason": "length",
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7585.27,
+      "prompt_tokens": 2069,
+      "ratio_vs_tp2": 1.152,
+      "raw_prompt_tokens": 2046,
+      "reasoning_tokens": 0,
+      "stream_chunks": 14,
+      "text_sample": "A quiet harbor awakens at dawn as boats sway alongside a stone pier beneath the",
+      "total_s": 0.474019,
+      "tp2_reference_tok_s": 6583.0,
+      "trial": 2,
+      "ttft_s": 0.272766
+    }
+  ]
+}

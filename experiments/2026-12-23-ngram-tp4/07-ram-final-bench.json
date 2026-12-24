@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "metrics_after": {
+      "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"1344\",cache_dtype=\"nvfp4\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"1344\",enable_extensible_kv_cache=\"False\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.16\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"BLNHC\",kv_cache_max_concurrency=\"1.0089285714285714\",kv_cache_memory_bytes=\"974782464\",kv_cache_size_tokens=\"264484\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"1344\",mamba_cache_dtype=\"auto\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"bfloat16\",num_cpu_blocks=\"None\",num_gpu_blocks=\"226\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_recoverssm=\"True\",use_replayssm=\"True\",user_specified_block_size=\"True\"}": "1.0",
+      "vllm:kv_cache_usage_perc{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0.0",
+      "vllm:num_requests_running{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0",
+      "vllm:num_requests_waiting{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0"
+    },
+    "prefill_256k": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 23,
+      "decode_tok_s": 86.892,
+      "e2e_tok_s": 0.288,
+      "finish_reason": "stop",
+      "prefill_tok_s": 3265.623,
+      "prompt_tokens": 260001,
+      "raw_prompt_tokens": 259978,
+      "reasoning_tokens": 0,
+      "stream_chunks": 12,
+      "text_sample": "A harbor bell sounds before dawn as boats drift past the stone pier and gulls wheel above the cold water.",
+      "total_s": 79.870953,
+      "ttft_s": 79.61758
+    },
+    "prefill_4k": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 32,
+      "decode_tok_s": 90.846,
+      "e2e_tok_s": 37.967,
+      "finish_reason": "length",
+      "prefill_tok_s": 7813.293,
+      "prompt_tokens": 3918,
+      "raw_prompt_tokens": 3895,
+      "reasoning_tokens": 0,
+      "stream_chunks": 21,
+      "text_sample": "A harbor awakens in the pale light of early morning, its bell tolling over drifting boats, a weathered stone pier, and gulls wheeling above",
+      "total_s": 0.842838,
+      "ttft_s": 0.501453
+    },
+    "prefill_4k_warm": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 8,
+      "decode_tok_s": 78.545,
+      "e2e_tok_s": 14.789,
+      "finish_reason": "length",
+      "prefill_tok_s": 7754.99,
+      "prompt_tokens": 3503,
+      "reasoning_tokens": 0,
+      "stream_chunks": 8,
+      "text_sample": "A pre-dawn harbor stirs to",
+      "total_s": 0.540955,
+      "ttft_s": 0.451709
+    },
+    "short_c1_decode": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 256,
+      "decode_tok_s": 92.684,
+      "e2e_tok_s": 90.148,
+      "finish_reason": "length",
+      "prefill_tok_s": 645.343,
+      "prompt_tokens": 57,
+      "reasoning_tokens": 0,
+      "stream_chunks": 153,
+      "text_sample": "The fog arrives before the light does, a slow grey tide that swallows the pier posts one by one until only the farthest buoy remains, a red dot pulsing like som",
+      "total_s": 2.839773,
+      "ttft_s": 0.088325
+    },
+    "warmup": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 3,
+      "decode_tok_s": 104.214,
+      "e2e_tok_s": 24.889,
+      "finish_reason": "stop",
+      "prefill_tok_s": 327.674,
+      "prompt_tokens": 27,
+      "reasoning_tokens": 0,
+      "stream_chunks": 5,
+      "text_sample": "OK.",
+      "total_s": 0.120537,
+      "ttft_s": 0.082399
+    }
+  },
+  "endpoint": "http://192.168.2.238:8889/v1",
+  "model": "Qwen4-35B-A3B",
+  "run_salt": "TP4-20261223"
+}

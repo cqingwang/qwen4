@@ -1,0 +1,58 @@
+timestamp=2026-12-23T13:12:35Z
+=== qwen4 c4 final KV logs ===
+--- spark-d qwen4-r0 ---
+(Worker_TP0 pid=140) INFO 12-23 13:10:08 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP0 pid=140) INFO 12-23 13:10:08 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP0 pid=140) INFO 12-23 13:10:12 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.073233 seconds
+(Worker_TP0 pid=140) INFO 12-23 13:10:49 [gpu_worker.py:775] Initial free memory 29.36 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=87) INFO 12-23 13:10:49 [kv_cache_utils.py:1218] GPU KV cache size: 1,056,768 tokens, Maximum concurrency for 262,144 tokens per request: 4.03x
+--- spark-a qwen4-r1 ---
+(Worker_TP1 pid=95) INFO 12-23 13:10:08 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP1 pid=95) INFO 12-23 13:10:08 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP1 pid=95) INFO 12-23 13:10:12 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.107269 seconds
+(Worker_TP1 pid=95) INFO 12-23 13:10:49 [gpu_worker.py:775] Initial free memory 28.7 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+--- spark-b qwen4-r2 ---
+(Worker_TP2 pid=95) INFO 12-23 13:10:06 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP2 pid=95) INFO 12-23 13:10:06 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP2 pid=95) INFO 12-23 13:10:12 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.107475 seconds
+(Worker_TP2 pid=95) INFO 12-23 13:10:49 [gpu_worker.py:775] Initial free memory 29.96 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+--- spark-c qwen4-r3 ---
+(Worker_TP3 pid=96) INFO 12-23 13:10:07 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight: shards=128 rows=160003584 files=4
+(Worker_TP3 pid=96) INFO 12-23 13:10:07 [disk_offload_patch.py:250] qwen4 MBX disk-offload bound PLE weight_scale: shards=128 rows=160003584 files=4
+(Worker_TP3 pid=96) INFO 12-23 13:10:12 [model_runner.py:475] Model loading took 7.14 GiB memory and 21.118612 seconds
+(Worker_TP3 pid=96) INFO 12-23 13:10:49 [gpu_worker.py:775] Initial free memory 30.67 GiB, reserved 3.62 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+=== metrics ===
+# HELP vllm:num_requests_running Number of requests in model execution batches.
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{model_name="Qwen4-35B-A3B",engine="0"} 0
+# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.
+# TYPE vllm:kv_cache_usage_perc gauge
+vllm:kv_cache_usage_perc{model_name="Qwen4-35B-A3B",engine="0"} 0.0
+# HELP vllm:cache_config_info Information of the LLMEngine CacheConfig.
+# TYPE vllm:cache_config_info gauge
+vllm:cache_config_info{_block_size_resolved="True",_extensible_kv_cache_resolved="True",block_size="1344",cache_dtype="nvfp4",cache_hit_alignment_tokens="None",effective_attention_block_size="1344",enable_extensible_kv_cache="False",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.16",hash_block_size="None",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="BLNHC",kv_cache_max_concurrency="4.03125",kv_cache_memory_bytes="3884277760",kv_cache_size_tokens="1056768",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="1344",mamba_cache_dtype="auto",mamba_page_size_padded="None",mamba_ssm_cache_dtype="bfloat16",num_cpu_blocks="None",num_gpu_blocks="903",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",skip_page_size_padded="None",sliding_window="None",swa_bounded_replay="True",use_recoverssm="True",use_replayssm="True",user_specified_block_size="True"} 1.0
+=== containers ===
+spark-a
+MemAvailable_GiB=11.63
+qwen4-r1|Up 3 minutes
+christop-r0|Up 3 hours
+NAME=/christop-r0 STARTED=2026-12-23T10:37:59.02916338Z RESTARTS=0 OOM=false
+NAME=/qwen4-r1 STARTED=2026-12-23T13:09:36.707261897Z RESTARTS=0 OOM=false
+spark-b
+MemAvailable_GiB=13.31
+qwen4-r2|Up 3 minutes
+christop-r1|Up 3 hours
+NAME=/christop-r1 STARTED=2026-12-23T10:37:57.328699603Z RESTARTS=0 OOM=false
+NAME=/qwen4-r2 STARTED=2026-12-23T13:09:36.169271861Z RESTARTS=0 OOM=false
+spark-c
+MemAvailable_GiB=13.92
+qwen4-r3|Up 3 minutes
+christop-r2|Up 3 hours
+NAME=/christop-r2 STARTED=2026-12-23T10:37:57.970034819Z RESTARTS=0 OOM=false
+NAME=/qwen4-r3 STARTED=2026-12-23T13:09:35.639562528Z RESTARTS=0 OOM=false
+spark-d
+MemAvailable_GiB=11.85
+qwen4-r0|Up 3 minutes
+christop-r3|Up 3 hours
+NAME=/christop-r3 STARTED=2026-12-23T10:37:58.743850554Z RESTARTS=0 OOM=false
+NAME=/qwen4-r0 STARTED=2026-12-23T13:09:36.926296675Z RESTARTS=0 OOM=false

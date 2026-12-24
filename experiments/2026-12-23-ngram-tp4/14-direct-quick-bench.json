@@ -1,0 +1,46 @@
+{
+  "prefill_16k": {
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "decode_tok_s": 83.357,
+    "e2e_tok_s": 6.909,
+    "finish_reason": "length",
+    "prefill_tok_s": 7502.273,
+    "prompt_tokens": 16023,
+    "raw_prompt_tokens": 16000,
+    "reasoning_tokens": 0,
+    "stream_chunks": 12,
+    "text_sample": "A pre-dawn harbor awakens with the tolling of a bell as fishing",
+    "total_s": 2.315879,
+    "ttft_s": 2.135753
+  },
+  "prefill_4k": {
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 32,
+    "decode_tok_s": 94.828,
+    "e2e_tok_s": 37.403,
+    "finish_reason": "length",
+    "prefill_tok_s": 7375.669,
+    "prompt_tokens": 3898,
+    "raw_prompt_tokens": 3875,
+    "reasoning_tokens": 0,
+    "stream_chunks": 19,
+    "text_sample": "A harbor awakens in the pale hours before dawn, its bell tolling over drifting boats, a weathered stone pier, and gulls wheeling above the",
+    "total_s": 0.855546,
+    "ttft_s": 0.528494
+  },
+  "short_c1_decode": {
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 256,
+    "decode_tok_s": 89.115,
+    "e2e_tok_s": 86.236,
+    "finish_reason": "length",
+    "prefill_tok_s": 467.673,
+    "prompt_tokens": 50,
+    "reasoning_tokens": 0,
+    "stream_chunks": 155,
+    "text_sample": "The fog arrives before the sun does, a pale tide that swallows the pier whole until the pilings rise like broken teeth from milk. Somewhere beyond the white, a ",
+    "total_s": 2.968606,
+    "ttft_s": 0.106912
+  }
+}

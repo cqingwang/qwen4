@@ -1,0 +1,23 @@
+已更新 /Users/chan/Documents/project/doc/spark/christop/.env.christop 的 christop 受管配置块
+仅调用目标引擎 christop 的 stop 并删除旧容器，随后创建全新容器...
+Stopping christop ...
+[+] stopping christop-r0..3
+[+] leftover:
+  192.168.2.180 none
+  192.168.2.161 none
+  192.168.2.102 none
+  192.168.2.238 none
+[+] christop stopped
+在引擎 head spark-a（192.168.2.180）远程执行启动器
+[+] profile config/site-tp4-ring.json; image spark-ds41f:o1215 (sha256:f7c61d6938dc82d3e3fd2b4286fefa143c24162c8b417472257113689b9c5c17)
+[+] stopping stale memguards
+[+] checking required available memory (80 GiB)
+[+] pre-arming startup memguards
+[+] launching ranks 1..3
+[+] spark-b: launched rank 1
+[+] spark-c: launched rank 2
+[+] spark-d: launched rank 3
+[+] launching rank 0
+[+] waiting for http://127.0.0.1:8888/v1/models
+[+] switching every node to steady memguard
+[+] christop ready on 8888

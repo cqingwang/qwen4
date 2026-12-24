@@ -1,0 +1,28 @@
+timestamp_host_utc=2026-12-23T14:07:00Z
+===== spark-d =====
+/christop-r3|running|2026-12-23T10:37:58.743850554Z|restarts=0|oom=false
+/qwen4-r0|running|2026-12-23T14:04:01.25104982Z|restarts=0|oom=false
+MemAvailable_GiB=11
+===== spark-a =====
+/christop-r0|running|2026-12-23T10:37:59.02916338Z|restarts=0|oom=false
+/qwen4-r1|running|2026-12-23T14:04:00.988367838Z|restarts=0|oom=false
+MemAvailable_GiB=12
+===== spark-b =====
+/christop-r1|running|2026-12-23T10:37:57.328699603Z|restarts=0|oom=false
+/qwen4-r2|running|2026-12-23T14:04:00.397884266Z|restarts=0|oom=false
+MemAvailable_GiB=14
+===== spark-c =====
+/christop-r2|running|2026-12-23T10:37:57.970034819Z|restarts=0|oom=false
+/qwen4-r3|running|2026-12-23T14:03:59.818193112Z|restarts=0|oom=false
+MemAvailable_GiB=13
+qwen4_r0_flags=--nnodes 4 | --tensor-parallel-size 4 | --max-model-len 262144 | --engram-config {"disk_offload":true} | --max-num-seqs 4 | --disable-flashinfer-autotune | --kv-cache-memory-bytes 3884277760
+metric block_size="1344"
+metric cache_dtype="nvfp4"
+metric kv_cache_max_concurrency="4.03125"
+metric kv_cache_memory_bytes="3884277760"
+metric kv_cache_size_tokens="1056768"
+metric num_gpu_blocks="903"
+christop /health status=200 body=
+christop /v1/models status=200 body=["deepseek-v4.1-flash", "deepseek-v4.1-flash-weightless"]
+qwen4 /health status=200 body=
+qwen4 /v1/models status=200 body=["Qwen4-35B-A3B"]

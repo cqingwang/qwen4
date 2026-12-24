@@ -1,0 +1,13 @@
+--- health ---
+HTTP/1.1 200 OK
+content-length: 0
+date: Wed, 23 Dec 2026 10:25:00 GMT
+
+
+--- models ---
+HTTP/1.1 200 OK
+content-type: application/json
+content-length: 195
+date: Wed, 23 Dec 2026 10:25:00 GMT
+
+{"object":"list","data":[{"id":"Qwen4-35B-A3B","object":"model","created":1798021500,"owned_by":"vllm-frontend-rs","root":"/models/Qwen4-35B-A3B-FP4-Local","parent":null,"max_model_len":262144}]}

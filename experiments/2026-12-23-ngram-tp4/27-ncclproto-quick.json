@@ -1,0 +1,93 @@
+{
+  "decode_c1": {
+    "concurrency": 1,
+    "max_running_requests": 1.0,
+    "median_aggregate_decode_tok_s": 102.148,
+    "median_aggregate_e2e_tok_s": 100.537,
+    "trials": [
+      {
+        "aggregate_decode_tok_s": 102.148,
+        "aggregate_e2e_tok_s": 100.537,
+        "completion_tokens": 512,
+        "finish_reasons": [
+          "length"
+        ],
+        "max_kv_cache_usage_perc": 0.01,
+        "max_running_requests": 1.0,
+        "per_stream_decode_tok_s": [
+          102.148
+        ],
+        "streams": 1,
+        "trial": 1,
+        "ttft_s": [
+          0.08935
+        ]
+      }
+    ]
+  },
+  "decode_c4": {
+    "concurrency": 4,
+    "max_running_requests": 4.0,
+    "median_aggregate_decode_tok_s": 303.314,
+    "median_aggregate_e2e_tok_s": 279.705,
+    "trials": [
+      {
+        "aggregate_decode_tok_s": 303.314,
+        "aggregate_e2e_tok_s": 279.705,
+        "completion_tokens": 2048,
+        "finish_reasons": [
+          "length",
+          "length",
+          "length",
+          "length"
+        ],
+        "max_kv_cache_usage_perc": 0.0399,
+        "max_running_requests": 4.0,
+        "per_stream_decode_tok_s": [
+          73.59,
+          75.348,
+          74.636,
+          79.74
+        ],
+        "streams": 4,
+        "trial": 1,
+        "ttft_s": [
+          0.376942,
+          0.074189,
+          0.376211,
+          0.375485
+        ]
+      }
+    ]
+  },
+  "prefill_128k": {
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "decode_tok_s": 74.012,
+    "e2e_tok_s": 0.889,
+    "finish_reason": "length",
+    "prefill_tok_s": 7193.242,
+    "prompt_tokens": 127999,
+    "raw": 127976,
+    "reasoning_tokens": 0,
+    "stream_chunks": 13,
+    "text_sample": "A quiet harbor awakens before dawn as a bell tolls, boats sway at",
+    "total_s": 17.9972,
+    "ttft_s": 17.79434
+  },
+  "prefill_16k": {
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 16,
+    "decode_tok_s": 78.949,
+    "e2e_tok_s": 6.686,
+    "finish_reason": "length",
+    "prefill_tok_s": 7260.686,
+    "prompt_tokens": 15995,
+    "raw": 15972,
+    "reasoning_tokens": 0,
+    "stream_chunks": 12,
+    "text_sample": "A pre-dawn harbor awakens with the tolling of a bell as fishing",
+    "total_s": 2.39314,
+    "ttft_s": 2.20296
+  }
+}

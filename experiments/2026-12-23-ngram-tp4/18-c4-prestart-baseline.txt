@@ -1,0 +1,29 @@
+timestamp=2026-12-23T12:59:06Z
+===== 192.168.2.180 =====
+spark-a
+MemAvailable_GiB=12.144
+qwen4-r1|Up 2 hours
+christop-r0|Up 2 hours
+NAME=/christop-r0 STARTED=2026-12-23T10:37:59.02916338Z RESTARTS=0 OOM=false
+NAME=/qwen4-r1 STARTED=2026-12-23T10:40:35.502838306Z RESTARTS=0 OOM=false
+===== 192.168.2.161 =====
+spark-b
+MemAvailable_GiB=12.434
+qwen4-r2|Up 2 hours
+christop-r1|Up 2 hours
+NAME=/christop-r1 STARTED=2026-12-23T10:37:57.328699603Z RESTARTS=0 OOM=false
+NAME=/qwen4-r2 STARTED=2026-12-23T10:40:34.965648062Z RESTARTS=0 OOM=false
+===== 192.168.2.102 =====
+spark-c
+MemAvailable_GiB=12.386
+qwen4-r3|Up 2 hours
+christop-r2|Up 2 hours
+NAME=/christop-r2 STARTED=2026-12-23T10:37:57.970034819Z RESTARTS=0 OOM=false
+NAME=/qwen4-r3 STARTED=2026-12-23T10:40:34.445545832Z RESTARTS=0 OOM=false
+===== 192.168.2.238 =====
+spark-d
+MemAvailable_GiB=14.149
+qwen4-r0|Up 2 hours
+christop-r3|Up 2 hours
+NAME=/christop-r3 STARTED=2026-12-23T10:37:58.743850554Z RESTARTS=0 OOM=false
+NAME=/qwen4-r0 STARTED=2026-12-23T10:40:35.754296179Z RESTARTS=0 OOM=false

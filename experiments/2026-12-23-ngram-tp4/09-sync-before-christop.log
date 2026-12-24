@@ -1,0 +1,14 @@
+source: /Users/chan/Documents/project/doc (39018 tracked files)
+destination root: /opt/doc
+sync: chan@192.168.2.180
+cannot delete non-empty directory: spark/christop/.work/sonar/d430736ed3af6821bf131b711add441b155a8d68/sonar
+cannot delete non-empty directory: spark/christop/.work/sonar/d430736ed3af6821bf131b711add441b155a8d68/sonar
+cannot delete non-empty directory: spark/christop/.work/sonar/d430736ed3af6821bf131b711add441b155a8d68
+cannot delete non-empty directory: spark/christop/.work/sonar/d430736ed3af6821bf131b711add441b155a8d68
+cannot delete non-empty directory: spark/christop/.work/sonar
+cannot delete non-empty directory: spark/christop/.work/sonar
+cannot delete non-empty directory: spark/christop/.work
+sync: chan@192.168.2.161
+sync: chan@192.168.2.102
+sync: chan@192.168.2.238
+sync complete: 4 nodes

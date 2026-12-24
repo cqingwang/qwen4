@@ -1,0 +1,70 @@
+{
+  "cases": {
+    "metrics_after": {
+      "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"1344\",cache_dtype=\"nvfp4\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"1344\",enable_extensible_kv_cache=\"False\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"0.16\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"BLNHC\",kv_cache_max_concurrency=\"1.0089285714285714\",kv_cache_memory_bytes=\"974782464\",kv_cache_size_tokens=\"264484\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"1344\",mamba_cache_dtype=\"auto\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"bfloat16\",num_cpu_blocks=\"None\",num_gpu_blocks=\"226\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_recoverssm=\"True\",use_replayssm=\"True\",user_specified_block_size=\"True\"}": "1.0",
+      "vllm:kv_cache_usage_perc{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0.0",
+      "vllm:num_requests_running{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0",
+      "vllm:num_requests_waiting{model_name=\"Qwen4-35B-A3B\",engine=\"0\"}": "0"
+    },
+    "prefill_256k": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2,
+      "decode_tok_s": null,
+      "e2e_tok_s": 0.054,
+      "finish_reason": "stop",
+      "prefill_tok_s": 6785.438,
+      "prompt_tokens": 251860,
+      "raw_prompt_tokens": 251837,
+      "reasoning_tokens": 0,
+      "stream_chunks": 4,
+      "text_sample": "READY",
+      "total_s": 37.14284,
+      "ttft_s": 37.117724
+    },
+    "prefill_4k": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 2,
+      "decode_tok_s": null,
+      "e2e_tok_s": 1.607,
+      "finish_reason": "stop",
+      "prefill_tok_s": 3063.555,
+      "prompt_tokens": 3740,
+      "raw_prompt_tokens": 3717,
+      "reasoning_tokens": 0,
+      "stream_chunks": 4,
+      "text_sample": "READY",
+      "total_s": 1.244551,
+      "ttft_s": 1.220804
+    },
+    "short_c1_decode": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 256,
+      "decode_tok_s": 94.702,
+      "e2e_tok_s": 92.186,
+      "finish_reason": "length",
+      "prefill_tok_s": 522.959,
+      "prompt_tokens": 44,
+      "reasoning_tokens": 0,
+      "stream_chunks": 152,
+      "text_sample": "The fog arrives before the sun does, a pale tide that swallows the pier one plank at a time until only the nearest mooring posts remain, black and dripping, lik",
+      "total_s": 2.776996,
+      "ttft_s": 0.084137
+    },
+    "warmup": {
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 3,
+      "decode_tok_s": 107.822,
+      "e2e_tok_s": 14.372,
+      "finish_reason": "stop",
+      "prefill_tok_s": 157.417,
+      "prompt_tokens": 27,
+      "reasoning_tokens": 0,
+      "stream_chunks": 5,
+      "text_sample": "OK.",
+      "total_s": 0.208733,
+      "ttft_s": 0.171519
+    }
+  },
+  "endpoint": "http://192.168.2.238:8889/v1",
+  "model": "Qwen4-35B-A3B"
+}

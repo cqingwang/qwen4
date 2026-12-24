@@ -1,0 +1,155 @@
+{
+  "decode": {
+    "code": {
+      "c1": {
+        "aggregate_decode_tok_s": 243.553,
+        "generation_tokens": 24358,
+        "measure_seconds": 100.011,
+        "meets_1_5x_tp2": false,
+        "ratio_vs_tp2": 0.919,
+        "running_max": 1.0,
+        "running_min": 1.0,
+        "tp2_reference_tok_s": 265.0
+      },
+      "c2": {
+        "aggregate_decode_tok_s": 434.365,
+        "generation_tokens": 43441,
+        "measure_seconds": 100.01,
+        "meets_1_5x_tp2": false,
+        "ratio_vs_tp2": 1.094,
+        "running_max": 2.0,
+        "running_min": 2.0,
+        "tp2_reference_tok_s": 397.0
+      },
+      "c4": {
+        "aggregate_decode_tok_s": 718.206,
+        "generation_tokens": 71828,
+        "measure_seconds": 100.01,
+        "meets_1_5x_tp2": false,
+        "ratio_vs_tp2": 1.174,
+        "running_max": 4.0,
+        "running_min": 4.0,
+        "tp2_reference_tok_s": 612.0
+      }
+    },
+    "prose": {
+      "c1": {
+        "aggregate_decode_tok_s": 159.185,
+        "generation_tokens": 15921,
+        "measure_seconds": 100.016,
+        "meets_1_5x_tp2": false,
+        "ratio_vs_tp2": 1.316,
+        "running_max": 1.0,
+        "running_min": 1.0,
+        "tp2_reference_tok_s": 121.0
+      },
+      "c2": {
+        "aggregate_decode_tok_s": 387.198,
+        "generation_tokens": 38727,
+        "measure_seconds": 100.019,
+        "meets_1_5x_tp2": true,
+        "ratio_vs_tp2": 2.038,
+        "running_max": 2.0,
+        "running_min": 2.0,
+        "tp2_reference_tok_s": 190.0
+      },
+      "c4": {
+        "aggregate_decode_tok_s": 673.331,
+        "generation_tokens": 67348,
+        "measure_seconds": 100.022,
+        "meets_1_5x_tp2": true,
+        "ratio_vs_tp2": 2.193,
+        "running_max": 4.0,
+        "running_min": 4.0,
+        "tp2_reference_tok_s": 307.0
+      }
+    }
+  },
+  "default_nccl": "fails ibv_modify_qp 110 without q4 ring transport env",
+  "method": "README-style: thinking off, ignore_eos keeping streams busy, 20s warmup + 100s window, vllm:generation_tokens_total delta/elapsed",
+  "nccl_proto_without_ll128": "no improvement; restored ^LL128",
+  "prefill": {
+    "128k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7179.231,
+      "prompt_tokens": 128003,
+      "ratio_vs_tp2": 1.129,
+      "tp2_reference_tok_s": 6358.0
+    },
+    "16k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7405.376,
+      "prompt_tokens": 15995,
+      "ratio_vs_tp2": 1.133,
+      "tp2_reference_tok_s": 6535.0
+    },
+    "192k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6906.687,
+      "prompt_tokens": 196628,
+      "ratio_vs_tp2": 1.12,
+      "tp2_reference_tok_s": 6168.0
+    },
+    "1k": {
+      "initial_first_pass_tok_s": 5309.107,
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6626.447,
+      "prompt_tokens": 1046,
+      "ratio_vs_tp2": 1.068,
+      "retry_values": [
+        6393.314,
+        6859.579
+      ],
+      "tp2_reference_tok_s": 6204.0
+    },
+    "256k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 6668.106,
+      "prompt_tokens": 259988,
+      "ratio_vs_tp2": 1.115,
+      "tp2_reference_tok_s": 5981.0
+    },
+    "2k": {
+      "initial_first_pass_tok_s": 854.916,
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7354.916,
+      "prompt_tokens": 2069,
+      "ratio_vs_tp2": 1.117,
+      "retry_values": [
+        7124.561,
+        7585.27
+      ],
+      "tp2_reference_tok_s": 6583.0
+    },
+    "32k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7337.599,
+      "prompt_tokens": 32759,
+      "ratio_vs_tp2": 1.121,
+      "tp2_reference_tok_s": 6547.0
+    },
+    "4k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7349.42,
+      "prompt_tokens": 4022,
+      "ratio_vs_tp2": 1.074,
+      "tp2_reference_tok_s": 6841.0
+    },
+    "64k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7336.903,
+      "prompt_tokens": 65539,
+      "ratio_vs_tp2": 1.127,
+      "tp2_reference_tok_s": 6513.0
+    },
+    "8k": {
+      "meets_1_5x_tp2": false,
+      "prefill_tok_s": 7408.23,
+      "prompt_tokens": 8193,
+      "ratio_vs_tp2": 1.045,
+      "tp2_reference_tok_s": 7091.0
+    }
+  },
+  "prompt_caveat": "Upstream repositories do not publish the exact benchmark prompts; representative prose and TypeScript prompts used.",
+  "roce_b12x": "disabled: 0 of 2 RoCE rails have direct link to diagonal rank"
+}

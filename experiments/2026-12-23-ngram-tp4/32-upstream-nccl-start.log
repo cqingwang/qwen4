@@ -1,0 +1,19 @@
+已更新 /Users/chan/Documents/project/doc/spark/qwen4_target/.env.qwen4 的 qwen4 受管配置块
+仅调用目标引擎 qwen4 的 stop 并删除旧容器，随后创建全新容器...
+Stopping qwen4 ...
+qwen4 stopped: exact qwen4-r0..3 containers on the four hosts only
+在引擎 head spark-d（192.168.2.238）远程执行启动器
+qwen4-r0: image, inputs and own memory gate OK (34 GiB available)
+qwen4-r1: image, inputs and own memory gate OK (32 GiB available)
+qwen4-r2: image, inputs and own memory gate OK (34 GiB available)
+qwen4-r3: image, inputs and own memory gate OK (34 GiB available)
+qwen4-r3: image, inputs and own memory gate OK (34 GiB available)
+qwen4-r3: container created
+qwen4-r2: image, inputs and own memory gate OK (33 GiB available)
+qwen4-r2: container created
+qwen4-r1: image, inputs and own memory gate OK (32 GiB available)
+qwen4-r1: container created
+qwen4-r0: image, inputs and own memory gate OK (34 GiB available)
+qwen4-r0: container created
+qwen4 start: qwen4 rank exited before ready: {'qwen4-r3': 'not-running: exited false 1', 'qwen4-r2': 'not-running: exited false 1', 'qwen4-r1': 'not-running: exited false 1'}; evidence /opt/runtime_assets/qwen4/logs/failed-1798033338.log; (Worker pid=95) ERROR 12-23 13:42:13 [multiproc_executor.py:1094] Traceback (most recent call last): | (Worker pid=95) ERROR 12-23 13:42:13 [multiproc_executor.py:1094]     raise RuntimeError(f"NCCL error: {error_str}") | (Worker pid=95) ERROR 12-23 13:42:13 [multiproc_executor.py:1094] RuntimeError: NCCL error: unhandled system error (run with NCCL_DEBUG=INFO for details) | (Worker pid=95) ERROR 12-23 13:42:13 [multiproc_executor.py:1094] Call to ibv_modify_qp failed with 110 Connection timed out, on dev rocep1s0f0:1, curr state INIT, next state RTR, local GID index 3, local GID ::ffff:198.18.0.1, remote GID ::ffff:198.18.6.1 | Traceback (most recent call last): | Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+qwen4 start: readiness failed; rolling back only qwen4-r0..3
