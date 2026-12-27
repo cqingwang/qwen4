@@ -18,7 +18,7 @@ PATCH_DIR = OWNER / "patch"
 UPSTREAM_RECIPE = SPARK / "qwen4" / "recipe.yaml"
 
 sys.path.insert(0, str(SPARK))
-from ring_mesh_adapter import configured_runtime_rank_order, load_ring_topology  # noqa: E402
+from ring_networking_adapter import configured_runtime_rank_order, load_ring_topology  # noqa: E402
 
 
 class RecipeError(SystemExit):
@@ -276,11 +276,10 @@ def render_all(config_path: Path) -> list[dict]:
             raise RecipeError("platform.vllm_use_rust_frontend must be 0 or 1")
         env["VLLM_USE_RUST_FRONTEND"] = rust_frontend
         env["NCCL_IB_HCA"] = hcas
-        env["NCCL_IB_GID_INDEX"] = str(common["ring"]["roce_gid_index"])
         env["NCCL_IB_DISABLE"] = str(prof["nccl_ib_disable"])
         env["NCCL_NET"] = str(prof["nccl_net"])
         env["NCCL_IB_TC"] = str(prof["nccl_ib_tc"])
-        env["NCCL_IB_MTU"] = str(common["ring"]["roce_mtu"])
+        env["NCCL_IB_MTU"] = str(prof.get("nccl_ib_mtu", "4096"))
         env["NCCL_SOCKET_IFNAME"] = prof["management_ifname"]
         env["GLOO_SOCKET_IFNAME"] = prof["management_ifname"]
         env["VLLM_HOST_IP"] = str(ring[node]["lan_ip"])
